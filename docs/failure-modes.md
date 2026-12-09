@@ -4,7 +4,7 @@
 No usable slots come back. Response: hand off instead of inventing one.
 
 ## Caller chooses an unoffered time
-The request sounds reasonable but was never in provider state. Response: hand off.
+The request sounds reasonable but was never in the supplied slot list. Response: hand off.
 
 ## Confirmation drifts
 The selected slot and the confirmed slot differ. Response: refuse the booking side effect.

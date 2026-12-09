@@ -1,21 +1,25 @@
 # Verification
 
-Run from the repository root.
+Run from the repository root after the [README setup](../README.md#try-the-decision-boundary).
 
-## Compile and behavior tests
+## Compile, behavior tests, and demo
 
-These are the same compile and unit-test commands used by [CircleCI](../.circleci/config.yml):
+Use the installed virtual environment. These checks exercise the same source and behavior suite as [CircleCI](../.circleci/config.yml).
 
-```bash
-python -m compileall -q src
-PYTHONPATH=src python -m unittest discover -s tests
+**macOS / Linux:**
+
+```sh
+.venv/bin/python -m compileall -q src
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m booking_workflow.demo
 ```
 
-On Windows PowerShell, set the import path for the test command explicitly:
+**Windows PowerShell:**
 
 ```powershell
-$env:PYTHONPATH = "src"
-python -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m compileall -q src
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m booking_workflow.demo
 ```
 
 The behavior suite checks the public contract around:
@@ -27,4 +31,6 @@ The behavior suite checks the public contract around:
 - changing a selection without carrying the old confirmation forward;
 - invalid state transitions.
 
-CircleCI also verifies that the public documentation/proof files expected by the repository remain present.
+The deterministic demo prints a successful `Booking` value, an unoffered-slot handoff, a rejected mismatched confirmation, and an empty-availability handoff. These are synthetic in-memory results; no provider integration or calendar write is tested.
+
+CircleCI also runs that demo and verifies that the public documentation/proof files expected by the repository remain present.
