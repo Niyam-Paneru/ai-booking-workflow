@@ -1,51 +1,17 @@
 # AI Booking Workflow
 
-A Python state machine for the gap between **“Tuesday works”** and **“yes, book Tuesday.”** It returns a booking only when the caller confirms the same time they selected from the offered slots.
+**“Eleven works.”** Great. **“So that’s ten, confirmed?”** This is how a calendar ends up with trust issues.
 
-## Try the decision boundary
+This Python state machine follows a booking conversation from offered times to a confirmed choice. Your app supplies the available times and writes the reservation.
 
-With Git and Python 3.10 or newer, run these in a terminal. The example uses only the standard library.
+<a name="try-the-decision-boundary"></a>
 
-```sh
-git clone https://github.com/Niyam-Paneru/ai-booking-workflow.git
-cd ai-booking-workflow/src
-python -m booking_workflow.demo
-```
+**[Try the four booking scenarios](RUN.md#try-the-decision-boundary)** · [See the state diagram](docs/workflow.svg)
 
-The demo offers **10:00** and **11:00**. Here’s what happens when the caller goes off script.
-
-| Caller’s choice | Result |
+| The caller… | The workflow… |
 | --- | --- |
-| Picks 11:00 and confirms 11:00 | Returns `Booking(slot='11:00')` and ends the session |
-| Asks for 14:00 | Hands off without a booking |
-| Picks 11:00 and confirms 10:00 | Raises a mismatch and stays in confirmation |
-| Has no slots to choose from | Hands off |
+| Picks eleven and confirms eleven | Returns the booking |
+| Picks eleven and confirms ten | Flags the mismatch and waits |
+| Asks for a time that was never offered | Hands off |
 
-The calendar would also like a say. Your application supplies availability, handles the handoff and makes the actual reservation.
-
-## How a booking gets made
-
-A session qualifies the request, offers trimmed and deduplicated slot strings, then records the choice. Changing your mind clears the selection. Qualification flags and times come from the caller. Date parsing and time-zone conversion belong in the integrating app.
-
-[Walk through the demo](src/booking_workflow/demo.py) · [See the workflow diagram](docs/workflow.svg) · [Read the state transitions](docs/state-table.md) · [See the state machine](src/booking_workflow/fsm.py) · [Verification](docs/verification.md)
-
-<details>
-<summary>Set up a development environment and run the tests</summary>
-
-From the repository root, run `python -m venv .venv`.
-
-**Windows PowerShell**
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-```
-
-**macOS or Linux**
-
-```sh
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m unittest discover -s tests
-```
-
-</details>
+[Follow a conversation through the states](docs/state-table.md)
