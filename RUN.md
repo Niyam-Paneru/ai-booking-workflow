@@ -25,7 +25,7 @@ The calendar would also like a say. Your application supplies availability, hand
 
 ## How a booking gets made
 
-A session qualifies the request, offers trimmed and deduplicated slot strings, then records the choice. Changing your mind clears the selection. Qualification flags and times come from the caller. Date parsing and time-zone conversion belong in the integrating app.
+A session qualifies the request, offers trimmed and deduplicated slot strings, then records the choice. Changing your mind clears the selection. Pass both flags explicitly when adapting provider data. The session requires `eligible` and defaults an omitted `confident` argument to `True`. Use `payload.get("confident")` to route a missing JSON value to handoff. Date parsing and time-zone conversion belong in the integrating app.
 
 [Walk through the demo](src/booking_workflow/demo.py) · [See the workflow diagram](docs/workflow.svg) · [Read the state transitions](docs/state-table.md) · [See the state machine](src/booking_workflow/fsm.py) · [Verification](docs/verification.md)
 
